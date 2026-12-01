@@ -4,3 +4,8 @@ updates:
     directory: "/" # Location of package manifests
     schedule:
       interval: "weekly"
+    ignore:
+      # Driver 4.x defaults to sslMode=verify-full, which breaks connections to
+      # servers without a trusted certificate; our JDBC URL sets no sslMode.
+      - dependency-name: "org.mariadb.jdbc:mariadb-java-client"
+        update-types: ["version-update:semver-major"]
